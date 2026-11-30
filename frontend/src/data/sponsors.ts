@@ -1,161 +1,168 @@
-import sponsor1 from "../assets/images/sponsors/TakeUForward.webp";
-import sponsor2 from "../assets/images/sponsors/Belmaxx.webp";
-import sponsor3 from "../assets/images/sponsors/SBI.webp";
-import sponsor4 from "../assets/images/sponsors/Braand_school.webp";
+import sponsor1 from "../assets/images/sponsors/asomoi.webp";
+import sponsor2 from "../assets/images/sponsors/BanglaCoffee.webp";
+import sponsor3 from "../assets/images/sponsors/Beunwrapped.webp";
+import sponsor4 from "../assets/images/sponsors/canraBank.webp";
 import sponsor5 from "../assets/images/sponsors/chess.webp";
-import sponsor6 from "../assets/images/sponsors/codechef.webp";
-import sponsor7 from "../assets/images/sponsors/gdg_siliguri.webp";
-import sponsor8 from "../assets/images/sponsors/images.webp";
-import sponsor9 from "../assets/images/sponsors/India_post.webp";
+import sponsor6 from "../assets/images/sponsors/chaanderalo.webp";
+import sponsor7 from "../assets/images/sponsors/chaturangveda.webp";
+import sponsor8 from "../assets/images/sponsors/chocoBloom.webp";
+import sponsor9 from "../assets/images/sponsors/cssBattle.webp";
 import sponsor10 from "../assets/images/sponsors/star_cement.webp";
 import sponsor11 from "../assets/images/sponsors/stpi.webp";
 import sponsor12 from "../assets/images/sponsors/xyz.webp";
-import sponsor13 from "../assets/images/sponsors/bim_mantra.webp";    
-import sponsor14 from "../assets/images/sponsors/blackboard.webp";
-import sponsor15 from "../assets/images/sponsors/caffeinosine.webp";
-import sponsor16 from "../assets/images/sponsors/global_reach.webp";
-import sponsor17 from "../assets/images/sponsors/kokoro.webp";
-import sponsor18 from "../assets/images/sponsors/sajavaat.webp";
-import sponsor19 from "../assets/images/sponsors/sugoidrop.webp";
-import sponsor20 from "../assets/images/sponsors/triumph.webp";
-import sponsor21 from "../assets/images/sponsors/zen_verse.webp";
-
+import sponsor13 from "../assets/images/sponsors/edugraph.webp";
+import sponsor14 from "../assets/images/sponsors/evePalcement.webp";
+import sponsor15 from "../assets/images/sponsors/himalaya.webp";
+import sponsor16 from "../assets/images/sponsors/indiaOil.webp";
+import sponsor17 from "../assets/images/sponsors/India_post.webp";
+import sponsor18 from "../assets/images/sponsors/mark8.webp";
+import sponsor19 from "../assets/images/sponsors/maruti.webp";
+import sponsor20 from "../assets/images/sponsors/moonstone.webp";
+import sponsor21 from "../assets/images/sponsors/msw.webp";
+import sponsor22 from "../assets/images/sponsors/nbca.webp";
+import sponsor23 from "../assets/images/sponsors/pandulipi.webp";
+import sponsor24 from "../assets/images/sponsors/paytm.webp";
+import sponsor25 from "../assets/images/sponsors/praksha.webp";
+import sponsor26 from "../assets/images/sponsors/purplle.webp";
+import sponsor27 from "../assets/images/sponsors/radiomisti.webp";
+import sponsor28 from "../assets/images/sponsors/real.webp";
+import sponsor29 from "../assets/images/sponsors/Ridz.webp";
+import sponsor30 from "../assets/images/sponsors/ruler.webp";
+import sponsor31 from "../assets/images/sponsors/Sarvadarsi.webp";
+import sponsor32 from "../assets/images/sponsors/savekart.webp";
+import sponsor33 from "../assets/images/sponsors/trizelent.webp";
+import sponsor34 from "../assets/images/sponsors/unstop.webp";
+import sponsor35 from "../assets/images/sponsors/utarBanga.webp";
+import sponsor36 from "../assets/images/sponsors/waiwai.webp";
+import sponsor37 from "../assets/images/sponsors/gemini.webp";
+import sponsor38 from "../assets/images/sponsors/gdg_siliguri.webp";
 
 
 export interface Sponsor {
   id: number;
   name: string;
   logo: string;
-  URI: string;
 }
 
 const sponsors: Sponsor[] = [
   {
     id: 1,
-    name: "TakeUForward",
+    name: "Asomoi",
     logo: sponsor1,
-    URI: "https://takeuforward.org/",
   },
   {
     id: 2,
-    name: "Belmaxx",
+    name: "Bangla Coffee",
     logo: sponsor2,
-    URI: "https://www.belmaxx.in",
   },
   {
     id: 3,
-    name: "SBI",
+    name: "Be Unwrapped",
     logo: sponsor3,
-    URI: "https://onlinesbi.sbi.bank.in/",
   },
   {
     id: 4,
-    name: "Braand School",
+    name: "Canara Bank",
     logo: sponsor4,
-    URI: "https://braandschool.com",
   },
   {
     id: 5,
     name: "Chess.com",
     logo: sponsor5,
-    URI: "https://www.chess.com/",
   },
   {
     id: 6,
-    name: "CodeChef",
+    name: "Chaander Alo",
     logo: sponsor6,
-    URI: "https://www.codechef.com/",
   },
   {
     id: 7,
-    name: "GDG Siliguri",
+    name: "Chaturang Veda",
     logo: sponsor7,
-    URI: "https://gdgsiliguri.com/",
   },
   {
     id: 8,
-    name: "Ambition Edu Center",
+    name: "Choco Bloom",
     logo: sponsor8,
-    URI: "https://ambition.edu.in",
   },
   {
     id: 9,
-    name: "India Post",
+    name: "CSS Battle",
     logo: sponsor9,
-    URI: "https://www.indiapost.gov.in/",
   },
   {
     id: 10,
     name: "Star Cement",
     logo: sponsor10,
-    URI: "https://www.starcement.co.in",
   },
   {
     id: 11,
     name: "STPI",
     logo: sponsor11,
-    URI: "https://www.stpi.in/",
   },
   {
     id: 12,
     name: ".XYZ",
     logo: sponsor12,
-    URI: "https://gen.xyz/",
   },
   {
     id: 13,
-    name: "Bim Mantra",
+    name: "Edugraph",
     logo: sponsor13,
-    URI: "https://www.instagram.com/bim_mantra/",
   },
   {
     id: 14,
-    name: "Blackboard",
+    name: "Eve Placement",
     logo: sponsor14,
-    URI: "https://www.instagram.com/sristi.jgec/",
   },
   {
     id: 15,
-    name: "Caffeinosine Coffee",
+    name: "Himalaya",
     logo: sponsor15,
-    URI: "https://www.instagram.com/caffeinosine.coffee/",
   },
   {
     id: 16,
-    name: "Global Reach",
+    name: "Indian Oil",
     logo: sponsor16,
-    URI: "https://www.instagram.com/globalreachsiliguri/",
   },
   {
     id: 17,
-    name: "Kokoro",
+    name: "India Post",
     logo: sponsor17,
-    URI: "https://www.instagram.com/kokoro.store___/",
   },
   {
     id: 18,
-    name: "Sajavaat",
+    name: "Mark 8",
     logo: sponsor18,
-    URI: "https://sajavaat.in/",
   },
   {
     id: 19,
-    name: "Sugoi Drop",
+    name: "Maruti",
     logo: sponsor19,
-    URI: "https://www.sugoidrop.com/",
   },
   {
     id: 20,
-    name: "Triumph",
+    name: "Moonstone",
     logo: sponsor20,
-    URI: "https://www.triumphmotorcyclesindia.com/",
   },
-  {
-    id: 21,
-    name: "Zen Verse",
-    logo: sponsor21,
-    URI: "https://www.instagram.com/ft.zenverse/",
-  },
+  { id: 21, name: "MSW", logo: sponsor21 },
+  { id: 22, name: "NBCA", logo: sponsor22 },
+  { id: 23, name: "Pandulipi", logo: sponsor23 },
+  { id: 24, name: "Paytm", logo: sponsor24 },
+  { id: 25, name: "Praksha", logo: sponsor25 },
+  { id: 26, name: "Purplle", logo: sponsor26 },
+  { id: 27, name: "Radio Misti", logo: sponsor27 },
+  { id: 28, name: "Real", logo: sponsor28 },
+  { id: 29, name: "Ridz", logo: sponsor29 },
+  { id: 30, name: "Ruler", logo: sponsor30 },
+  { id: 31, name: "Sarvadarsi", logo: sponsor31 },
+  { id: 32, name: "Savekart", logo: sponsor32 },
+  { id: 33, name: "Trizelent", logo: sponsor33 },
+  { id: 34, name: "Unstop", logo: sponsor34 },
+  { id: 35, name: "Uttar Banga", logo: sponsor35 },
+  { id: 36, name: "Wai Wai", logo: sponsor36 },
+  { id: 37, name: "Gemini", logo: sponsor37 },
+  { id: 38, name: "GDG Siliguri", logo: sponsor38 },
 ];
 
 export default sponsors;
