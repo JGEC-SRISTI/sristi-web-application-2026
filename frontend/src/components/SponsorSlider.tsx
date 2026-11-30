@@ -105,7 +105,7 @@ const SponsorSlider = () => {
         <div className="sponsor-slider-track">
 
           {sponsorTrack.map((sponsor, index) => (
-            <a href={sponsor.URI} target="_blank" rel="noopener noreferrer"
+            <div
               key={`${sponsor.id}-${index}`}
               className="
                 sponsor-card
@@ -150,7 +150,7 @@ const SponsorSlider = () => {
                 "
               />
 
-            </a>
+            </div>
           ))}
 
         </div>
