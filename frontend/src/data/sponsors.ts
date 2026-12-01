@@ -32,7 +32,6 @@ import sponsor31 from "../assets/images/sponsors/Sarvadarsi.webp";
 import sponsor32 from "../assets/images/sponsors/savekart.webp";
 import sponsor33 from "../assets/images/sponsors/trizelent.webp";
 import sponsor34 from "../assets/images/sponsors/unstop.webp";
-import sponsor35 from "../assets/images/sponsors/utarBanga.webp";
 import sponsor36 from "../assets/images/sponsors/waiwai.webp";
 import sponsor37 from "../assets/images/sponsors/gemini.webp";
 import sponsor38 from "../assets/images/sponsors/gdg_siliguri.webp";
@@ -159,7 +158,6 @@ const sponsors: Sponsor[] = [
   { id: 32, name: "Savekart", logo: sponsor32 },
   { id: 33, name: "Trizelent", logo: sponsor33 },
   { id: 34, name: "Unstop", logo: sponsor34 },
-  { id: 35, name: "Uttar Banga", logo: sponsor35 },
   { id: 36, name: "Wai Wai", logo: sponsor36 },
   { id: 37, name: "Gemini", logo: sponsor37 },
   { id: 38, name: "GDG Siliguri", logo: sponsor38 },
