@@ -21,6 +21,8 @@ import AdminEvents from "./pages/admin/AdminEvents.tsx";
 import AdminSectionPlaceholder from "./pages/admin/AdminSectionPlaceholder.tsx";
 import CustomCursor from "./components/CustomCursor.tsx";
 import Register from "./pages/Register.tsx";
+import RegistrationPaused from "./pages/RegistrationPaused.tsx";
+import { REGISTRATION_PAUSED } from "./config/serviceAvailability.ts";
 import Dev from "./pages/Dev.tsx";
 import NotFound from "./pages/NotFound.tsx";
 
@@ -78,7 +80,7 @@ function AppRoutes() {
         <Route path="/contact_us" element={<ContactUs />} />
         <Route path="/committee" element={<Committee />} />
         <Route path="/dev" element={<Dev />} />
-        <Route path="/register" element={<Register />} />
+        <Route path="/register" element={REGISTRATION_PAUSED ? <RegistrationPaused /> : <Register />} />
         {/* Public leaderboard route paused until the results page is scheduled. */}
         <Route path="/admin" element={<AdminOverview />} />
         <Route path="/admin/events" element={<AdminEvents />} />

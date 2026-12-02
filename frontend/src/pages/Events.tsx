@@ -7,6 +7,8 @@ import {
   Search,
   Users,
   Trophy,
+  CircleAlert,
+  RefreshCw,
 } from "lucide-react";
 import Navbar from "../components/Navbar";
 import LiquidGradientBackground from "../components/LiquidGradientBackground";
@@ -19,6 +21,7 @@ import {
 import { getEventImage } from "../data/events";
 import { supabase } from "../lib/supabase";
 import { prefetchEventBrochureUrls } from "../services/teamService";
+import { REGISTRATION_PAUSED } from "../config/serviceAvailability";
 
 interface DropdownProps {
   label: string;
@@ -477,6 +480,7 @@ const Events = () => {
   const [events, setEvents] = useState<EventRecord[]>(readCachedEvents);
   const [isLoading, setIsLoading] = useState(events.length === 0);
   const [loadError, setLoadError] = useState("");
+  const [refreshAttempt, setRefreshAttempt] = useState(0);
   const [searchQuery, setSearchQuery] = useState("");
   const [categoryFilter, setCategoryFilter] = useState("ALL");
   const [participationFilter, setParticipationFilter] = useState("ALL");
@@ -530,7 +534,7 @@ const Events = () => {
     return () => {
       mounted = false;
     };
-  }, []);
+  }, [refreshAttempt]);
 
   useEffect(() => {
     const frame = requestAnimationFrame(() => {
@@ -835,7 +839,7 @@ const Events = () => {
                   role="status"
                   className="absolute bottom-3 left-1/2 z-30 -translate-x-1/2 rounded-full border border-white/10 bg-black/50 px-3 py-1.5 text-center font-space-mono text-[9px] uppercase tracking-wider text-white/55 backdrop-blur"
                 >
-                  Showing saved events — refresh unavailable
+                  Showing saved events · registrations temporarily paused
                 </p>
               )}
             <div
@@ -853,7 +857,37 @@ const Events = () => {
             </div>
             </>
           ) : loadError ? (
-            <p className="max-w-md text-center font-space-mono text-sm uppercase tracking-widest text-red-300/80">Could not load events: {loadError}</p>
+            <section
+              role="status"
+              className="mx-5 w-full max-w-lg rounded-2xl border border-pink-300/20 bg-[#100b16]/75 px-6 py-8 text-center shadow-[0_20px_70px_rgba(0,0,0,0.35)] backdrop-blur-xl sm:px-9"
+            >
+              <div className="mx-auto mb-5 flex h-12 w-12 items-center justify-center rounded-full border border-pink-300/25 bg-pink-400/10 text-pink-300">
+                <CircleAlert size={23} aria-hidden="true" />
+              </div>
+              <p className="font-space-mono text-[9px] uppercase tracking-[0.25em] text-pink-300">
+                Temporary service pause
+              </p>
+              <h2 className="mt-3 font-squid text-xl text-white sm:text-2xl">
+                The games will be back soon.
+              </h2>
+              <p className="mx-auto mt-3 max-w-sm text-sm leading-6 text-white/60">
+                {REGISTRATION_PAUSED
+                  ? "Our event service is temporarily unavailable while access is restored. Registration is paused too. Please check back soon."
+                  : "We couldn’t refresh the games right now. Please try again in a moment."}
+              </p>
+              <button
+                type="button"
+                onClick={() => {
+                  setIsLoading(true);
+                  setRefreshAttempt((attempt) => attempt + 1);
+                }}
+                disabled={isLoading}
+                className="mt-6 inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-pink-300/35 bg-pink-400/10 px-5 font-a24 text-[10px] uppercase tracking-[0.15em] text-white transition-colors hover:bg-pink-400/20 disabled:cursor-wait disabled:opacity-60"
+              >
+                <RefreshCw size={14} className={isLoading ? "animate-spin" : ""} aria-hidden="true" />
+                {isLoading ? "Checking…" : "Try again"}
+              </button>
+            </section>
           ) : (
             <p role="status" className="mx-12 text-center font-space-mono text-sm text-white/60">
               {searchTerm
