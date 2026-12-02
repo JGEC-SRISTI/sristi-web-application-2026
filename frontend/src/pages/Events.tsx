@@ -8,7 +8,8 @@ import {
   Users,
   Trophy,
   CircleAlert,
-  RefreshCw,
+  BookOpen,
+  ExternalLink,
 } from "lucide-react";
 import Navbar from "../components/Navbar";
 import LiquidGradientBackground from "../components/LiquidGradientBackground";
@@ -22,6 +23,7 @@ import { getEventImage } from "../data/events";
 import { supabase } from "../lib/supabase";
 import { prefetchEventBrochureUrls } from "../services/teamService";
 import { REGISTRATION_PAUSED } from "../config/serviceAvailability";
+import { EVENT_BROCHURE_FOLDER_URL } from "../config/siteLinks";
 
 interface DropdownProps {
   label: string;
@@ -480,7 +482,6 @@ const Events = () => {
   const [events, setEvents] = useState<EventRecord[]>(readCachedEvents);
   const [isLoading, setIsLoading] = useState(events.length === 0);
   const [loadError, setLoadError] = useState("");
-  const [refreshAttempt, setRefreshAttempt] = useState(0);
   const [searchQuery, setSearchQuery] = useState("");
   const [categoryFilter, setCategoryFilter] = useState("ALL");
   const [participationFilter, setParticipationFilter] = useState("ALL");
@@ -534,7 +535,7 @@ const Events = () => {
     return () => {
       mounted = false;
     };
-  }, [refreshAttempt]);
+  }, []);
 
   useEffect(() => {
     const frame = requestAnimationFrame(() => {
@@ -722,7 +723,7 @@ const Events = () => {
   const visibleCards = getVisibleCards();
 
   return (
-    <main className="events-page h-screen w-screen overflow-hidden text-white flex flex-col">
+    <main className={`events-page min-h-[100svh] w-screen text-white flex flex-col ${loadError && events.length === 0 ? "h-auto overflow-y-auto" : "h-screen overflow-hidden"}`}>
 
       <LiquidGradientBackground />
 
@@ -878,25 +879,23 @@ const Events = () => {
               <p className="mx-auto mt-4 max-w-sm border-t border-white/10 pt-4 text-xs leading-5 text-white/50">
                 For team registration or event details, please contact the lead for that event.
               </p>
-              <div className="mt-6 flex w-full flex-wrap items-center justify-center gap-3">
+              <div className="mt-6 grid w-full grid-cols-1 gap-3 sm:grid-cols-2">
+                <a
+                  href={EVENT_BROCHURE_FOLDER_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-lg border border-[#026d63]/65 bg-[#026d63]/15 px-3 font-a24 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#b8eee2] shadow-[0_4px_18px_rgba(2,109,99,0.16)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#42bca9] hover:bg-[#026d63]/30 hover:text-white hover:shadow-[0_8px_26px_rgba(2,109,99,0.25)] active:translate-y-0 active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[#42bca9]"
+                >
+                  <BookOpen size={14} aria-hidden="true" />
+                  View brochure
+                  <ExternalLink size={12} aria-hidden="true" />
+                </a>
                 <Link
                   to="/contact_us"
-                  className="inline-flex min-h-11 cursor-pointer items-center justify-center rounded-lg border border-pink-300/55 bg-gradient-to-r from-pink-500/25 to-fuchsia-500/20 px-5 font-a24 text-[10px] font-semibold uppercase tracking-[0.16em] text-pink-100 shadow-[0_5px_22px_rgba(236,72,153,0.14)] transition-all duration-200 hover:-translate-y-0.5 hover:border-pink-200 hover:from-pink-500/40 hover:to-fuchsia-500/35 hover:text-white hover:shadow-[0_8px_30px_rgba(236,72,153,0.28)] active:translate-y-0 active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-pink-300"
+                  className="inline-flex min-h-11 w-full cursor-pointer items-center justify-center rounded-lg border border-pink-300/55 bg-gradient-to-r from-pink-500/25 to-fuchsia-500/20 px-3 font-a24 text-[10px] font-semibold uppercase tracking-[0.12em] text-pink-100 shadow-[0_5px_22px_rgba(236,72,153,0.14)] transition-all duration-200 hover:-translate-y-0.5 hover:border-pink-200 hover:from-pink-500/40 hover:to-fuchsia-500/35 hover:text-white hover:shadow-[0_8px_30px_rgba(236,72,153,0.28)] active:translate-y-0 active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-pink-300"
                 >
                   Contact us
                 </Link>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setIsLoading(true);
-                    setRefreshAttempt((attempt) => attempt + 1);
-                  }}
-                  disabled={isLoading}
-                  className="inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-lg border border-[#026d63]/65 bg-[#026d63]/15 px-5 font-a24 text-[10px] font-semibold uppercase tracking-[0.15em] text-[#b8eee2] shadow-[0_4px_18px_rgba(2,109,99,0.16)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#42bca9] hover:bg-[#026d63]/30 hover:text-white hover:shadow-[0_8px_26px_rgba(2,109,99,0.25)] active:translate-y-0 active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[#42bca9] disabled:cursor-wait disabled:opacity-60"
-                >
-                  <RefreshCw size={14} className={isLoading ? "animate-spin" : ""} aria-hidden="true" />
-                  {isLoading ? "Checking…" : "Try again"}
-                </button>
               </div>
             </section>
           ) : (
