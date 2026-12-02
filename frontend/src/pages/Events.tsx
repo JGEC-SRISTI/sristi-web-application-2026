@@ -1,5 +1,5 @@
 import { useState, useCallback, useRef, useEffect } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import {
   ChevronLeft,
   ChevronRight,
@@ -875,18 +875,29 @@ const Events = () => {
                   ? "Our event service is temporarily unavailable while access is restored. Registration is paused too. Please check back soon."
                   : "We couldn’t refresh the games right now. Please try again in a moment."}
               </p>
-              <button
-                type="button"
-                onClick={() => {
-                  setIsLoading(true);
-                  setRefreshAttempt((attempt) => attempt + 1);
-                }}
-                disabled={isLoading}
-                className="mt-6 inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-pink-300/35 bg-pink-400/10 px-5 font-a24 text-[10px] uppercase tracking-[0.15em] text-white transition-colors hover:bg-pink-400/20 disabled:cursor-wait disabled:opacity-60"
-              >
-                <RefreshCw size={14} className={isLoading ? "animate-spin" : ""} aria-hidden="true" />
-                {isLoading ? "Checking…" : "Try again"}
-              </button>
+              <p className="mx-auto mt-4 max-w-sm border-t border-white/10 pt-4 text-xs leading-5 text-white/50">
+                For team registration or event details, please contact the lead for that event.
+              </p>
+              <div className="mt-6 flex w-full flex-wrap items-center justify-center gap-3">
+                <Link
+                  to="/contact_us"
+                  className="inline-flex min-h-11 cursor-pointer items-center justify-center rounded-lg border border-pink-300/55 bg-gradient-to-r from-pink-500/25 to-fuchsia-500/20 px-5 font-a24 text-[10px] font-semibold uppercase tracking-[0.16em] text-pink-100 shadow-[0_5px_22px_rgba(236,72,153,0.14)] transition-all duration-200 hover:-translate-y-0.5 hover:border-pink-200 hover:from-pink-500/40 hover:to-fuchsia-500/35 hover:text-white hover:shadow-[0_8px_30px_rgba(236,72,153,0.28)] active:translate-y-0 active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-pink-300"
+                >
+                  Contact us
+                </Link>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setIsLoading(true);
+                    setRefreshAttempt((attempt) => attempt + 1);
+                  }}
+                  disabled={isLoading}
+                  className="inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-lg border border-[#026d63]/65 bg-[#026d63]/15 px-5 font-a24 text-[10px] font-semibold uppercase tracking-[0.15em] text-[#b8eee2] shadow-[0_4px_18px_rgba(2,109,99,0.16)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#42bca9] hover:bg-[#026d63]/30 hover:text-white hover:shadow-[0_8px_26px_rgba(2,109,99,0.25)] active:translate-y-0 active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[#42bca9] disabled:cursor-wait disabled:opacity-60"
+                >
+                  <RefreshCw size={14} className={isLoading ? "animate-spin" : ""} aria-hidden="true" />
+                  {isLoading ? "Checking…" : "Try again"}
+                </button>
+              </div>
             </section>
           ) : (
             <p role="status" className="mx-12 text-center font-space-mono text-sm text-white/60">

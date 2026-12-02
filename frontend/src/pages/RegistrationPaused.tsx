@@ -1,4 +1,4 @@
-import { ArrowLeft, CircleAlert, Clock3 } from "lucide-react";
+import { ArrowLeft, CircleAlert, Clock3, MessageCircle } from "lucide-react";
 import { Link } from "react-router-dom";
 import LiquidGradientBackground from "../components/LiquidGradientBackground";
 
@@ -26,7 +26,7 @@ const RegistrationPaused = () => (
         Our registration service is temporarily unavailable while the event team restores access. Please check back soon; you can still browse the event lineup.
       </p>
       <div className="mt-7 flex items-start gap-3 rounded-2xl border border-pink-200/10 border-l-2 border-l-pink-300/70 bg-gradient-to-r from-pink-300/[0.08] to-white/[0.025] p-4 text-sm leading-6 text-white/70 sm:p-5">
-        <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-pink-300/10 text-pink-200">
+        <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#026d63]/25 text-[#9be1d2]">
           <Clock3 size={17} aria-hidden="true" />
         </span>
         <span>
@@ -34,13 +34,25 @@ const RegistrationPaused = () => (
           <span className="mt-1 block text-xs leading-5 text-white/60">New sign-ins, event registrations, and team actions are unavailable for now.</span>
         </span>
       </div>
-      <Link
-        to="/"
-        className="mt-8 inline-flex min-h-12 items-center gap-2 rounded-xl border border-pink-300/45 bg-pink-400/[0.08] px-5 font-a24 text-xs uppercase tracking-[0.12em] shadow-[0_8px_26px_rgba(236,72,153,0.08)] transition-all hover:-translate-y-0.5 hover:border-pink-200/70 hover:bg-pink-400/[0.14] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-pink-300"
-      >
-        <ArrowLeft size={16} aria-hidden="true" />
-        Back to home
-      </Link>
+      <p className="mt-5 text-xs leading-6 text-white/55">
+        Need help with team registration or event details? Contact the lead for that event or reach us directly.
+      </p>
+      <div className="mt-7 flex flex-wrap gap-3">
+        <Link
+          to="/"
+          className="inline-flex min-h-12 cursor-pointer items-center gap-2 rounded-xl border border-pink-300/60 bg-gradient-to-r from-pink-500/25 to-fuchsia-500/20 px-5 font-a24 text-xs font-semibold uppercase tracking-[0.12em] text-pink-100 shadow-[0_8px_26px_rgba(236,72,153,0.14)] transition-all duration-200 hover:-translate-y-0.5 hover:border-pink-200 hover:from-pink-500/40 hover:to-fuchsia-500/35 hover:text-white hover:shadow-[0_10px_30px_rgba(236,72,153,0.25)] active:translate-y-0 active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-pink-300"
+        >
+          <ArrowLeft size={16} aria-hidden="true" />
+          Back to home
+        </Link>
+        <Link
+          to="/contact_us"
+          className="inline-flex min-h-12 cursor-pointer items-center gap-2 rounded-xl border border-white/25 bg-white/[0.06] px-5 font-a24 text-xs font-semibold uppercase tracking-[0.12em] text-white/85 shadow-[0_6px_20px_rgba(0,0,0,0.2)] transition-all duration-200 hover:-translate-y-0.5 hover:border-white/45 hover:bg-white/[0.12] hover:text-white active:translate-y-0 active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-pink-300"
+        >
+          <MessageCircle size={16} aria-hidden="true" />
+          Contact us
+        </Link>
+      </div>
     </section>
   </main>
 );
