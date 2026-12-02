@@ -24,6 +24,7 @@ import {
 import NavShape from "./NavShape";
 import jgeclogo from "../assets/icons/logo1.png";
 import sristilogo from "../assets/icons/sristi_logo.png";
+import { REGISTRATION_PAUSED } from "../config/serviceAvailability";
 
 interface StudentProfile {
   id: string;
@@ -275,6 +276,12 @@ const Navbar = ({ onVerifiedPlayerChange }: NavbarProps) => {
   }, [session?.user.id, profileRefreshKey]);
 
   const handleRegisterClick = async () => {
+    if (REGISTRATION_PAUSED) {
+      navigate("/register");
+      setIsMenuOpen(false);
+      return;
+    }
+
     if (!supabase) {
       alert("Supabase configuration missing.");
       return;

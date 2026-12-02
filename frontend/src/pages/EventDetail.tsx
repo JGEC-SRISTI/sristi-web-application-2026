@@ -42,6 +42,7 @@ import {
 } from "../services/teamService";
 
 import { supabase } from "../lib/supabase";
+import { REGISTRATION_PAUSED } from "../config/serviceAvailability";
 
 const categoryAccent: Record<EventCategory, string> = {
   Civilized: "#fbbf24",
@@ -575,7 +576,11 @@ const EventDetailContent = ({ event }: { event: Event }) => {
               ) : null}
 
               <div className="mt-10 flex flex-wrap gap-3">
-                {externalRegistrationUrl && !team && !registered ? (
+                {REGISTRATION_PAUSED ? (
+                  <p role="status" className="max-w-xl rounded-xl border border-pink-300/20 bg-pink-400/[0.07] px-4 py-3 font-space-mono text-xs leading-6 text-white/70">
+                    Registration is temporarily paused while we restore the registration service. Please check back soon.
+                  </p>
+                ) : externalRegistrationUrl && !team && !registered ? (
                   <>
                     <a
                       href={externalRegistrationUrl}
